@@ -3,6 +3,8 @@
    Versão: 3.8 (Estabilidade de Logo & Layout)
 ============================================================ */
 
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap');
+
 :root {
     --primary: #00e0ff;
     --primary-glow: rgba(0, 224, 255, 0.4);
@@ -240,4 +242,16 @@ body {
     .hero-banner img {
         max-height: 220px;
     }
+}
+
+/* Nome da marca ao lado do logo */
+.nav-brand a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.nav-brand a::after {
+    content: "MINDSET\A ELITE";
+    white-space: pre;
+    font-family: 'Jost', 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.05;
+    letter-spacing: .14em;
 }
