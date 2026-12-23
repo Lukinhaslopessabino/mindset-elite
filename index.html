@@ -660,6 +660,42 @@
         }
     </style>
 
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Tema claro (opção B) */
+body{background:#f3f6f8;color:#0f2233}
+body *:not(i){font-family:'Work Sans',sans-serif}
+body h1,body h2,body h3{font-family:Fraunces,serif}
+.bg-grid,.bg-glow{display:none}
+.navbar,.navbar.scrolled{background:rgba(243,246,248,.95);border-bottom:1px solid #d3dde3;box-shadow:none}
+.nav-brand img{filter:none;border-radius:8px}
+.nav-links a{color:#3f5262;text-transform:none;font-size:15px}
+.nav-links a:hover,.nav-links a.active{color:#08666a;text-shadow:none}
+.nav-links a.btn,.nav-links a.btn:hover{background:#08666a;color:#fff!important;box-shadow:none}
+.apk-float{background:#08666a!important;color:#fff!important;box-shadow:none!important}
+.apk-float *{color:#fff!important}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 120px}
+.top{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:32px 0 56px}
+.copy{flex:1 1 320px}
+.copy h1{font-size:clamp(42px,6vw,76px);line-height:1.05;margin:12px 0 20px}
+.copy p{font-size:1.15rem;line-height:1.6;color:#3f5262;max-width:500px;margin:0 0 28px}
+.copy .tag{font-size:1rem;font-weight:600;color:#08666a;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.b1,.b2{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:8px;font-weight:600;text-decoration:none}
+.b1{background:#08666a;color:#fff}
+.b2{border:1px solid #6f879b;color:inherit}
+.art{flex:1 1 300px;background:#0b1526;border-radius:24px;padding:32px;text-align:center}
+.art img{max-width:100%;max-height:440px;border-radius:12px}
+.features-grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));padding:0;margin:0}
+.feature-card{background:#fff;border-color:#dbe4e9;text-align:left;backdrop-filter:none}
+.feature-card:hover{border-color:#08666a;box-shadow:0 16px 32px -20px rgba(15,34,51,.35)}
+.feature-card i{color:#08666a;background:none;box-shadow:none}
+.feature-card h3{color:#0f2233}
+.feature-card p{color:#3f5262}
+.cta{margin-top:56px;background:#0b1526;color:#fff;border-radius:24px;padding:40px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta h2{margin:0;font-size:2rem;color:#fff}
+</style>
+
 </head>
 <body>
 
@@ -683,19 +719,15 @@
     </div>
 </nav>
 
-<div class="container">
-    <header class="hero">
-        <span class="elite-badge">Acesso Restrito</span>
-        
-        <section class="hero-banner">
-            <img src="/mindset-hero.jpg" alt="Mindset Elite Banner"> 
-        </section>
-
-        <p>A excelência não é um ato, mas um hábito. Construa sua mentalidade de alto nível e domine o jogo hoje mesmo.</p>
-        
-        <div class="hero-actions">
-            <a href="/formulario.html" class="btn"><i class="fa-solid fa-bolt"></i> Começar Agora</a>
+<main class="wrap">
+    <header class="top">
+        <div class="copy">
+            <p class="tag">Comunidade de acesso restrito</p>
+            <h1>Excelência é um hábito</h1>
+            <p>A excelência não é um ato, mas um hábito. Construa sua mentalidade de alto nível e domine o jogo hoje mesmo.</p>
+            <div class="acts"><a href="/formulario.html" class="b1">Começar agora</a><a href="/baixar-apk.html" class="b2">Baixar APK</a></div>
         </div>
+        <div class="art"><img src="/mindset-hero.jpg" alt="Mindset Elite Banner"></div>
     </header>
 
     <section class="features-grid">
@@ -715,7 +747,11 @@
             <p>Reprogramação cognitiva para suportar grandes pressões e alcançar conquistas de nível elite.</p>
         </div>
     </section>
-</div>
+    <section class="cta">
+        <h2>Construa sua mentalidade de alto nível</h2>
+        <div class="acts"><a href="/formulario.html" class="b1">Começar agora</a><a href="/baixar-apk.html" class="b2">Baixar APK</a></div>
+    </section>
+</main>
 
 <div class="app-footer">
     <a href="/" class="active"><i class="fa-solid fa-house"></i><span>Início</span></a>
