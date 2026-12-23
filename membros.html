@@ -646,6 +646,67 @@
         }
     </style>
 
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Tema claro (opção B) */
+body{background:#f3f6f8;color:#0f2233}
+body *:not(i){font-family:'Work Sans',sans-serif}
+body h1,body h2,body h3{font-family:Fraunces,serif}
+.bg-grid,.bg-glow{display:none}
+.navbar,.navbar.scrolled{background:rgba(243,246,248,.95);border-bottom:1px solid #d3dde3;box-shadow:none}
+.nav-brand img{filter:none;border-radius:8px}
+.nav-links a{color:#3f5262;text-transform:none;font-size:15px}
+.nav-links a:hover,.nav-links a.active{color:#08666a;text-shadow:none}
+.nav-links a.btn,.nav-links a.btn:hover{background:#08666a;color:#fff!important;box-shadow:none}
+.apk-float{background:#08666a!important;color:#fff!important;box-shadow:none!important}
+.apk-float *{color:#fff!important}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 120px}
+.top{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:32px 0 56px}
+.copy{flex:1 1 320px}
+.copy h1{font-size:clamp(42px,6vw,76px);line-height:1.05;margin:12px 0 20px}
+.copy p{font-size:1.15rem;line-height:1.6;color:#3f5262;max-width:500px;margin:0 0 28px}
+.copy .tag{font-size:1rem;font-weight:600;color:#08666a;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.b1,.b2{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:8px;font-weight:600;text-decoration:none}
+.b1{background:#08666a;color:#fff}
+.b2{border:1px solid #6f879b;color:inherit}
+.art{flex:1 1 300px;background:#0b1526;border-radius:24px;padding:32px;text-align:center}
+.art img{max-width:100%;max-height:440px;border-radius:12px}
+.features-grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));padding:0;margin:0}
+.feature-card{background:#fff;border-color:#dbe4e9;text-align:left;backdrop-filter:none}
+.feature-card:hover{border-color:#08666a;box-shadow:0 16px 32px -20px rgba(15,34,51,.35)}
+.feature-card i{color:#08666a;background:none;box-shadow:none}
+.feature-card h3{color:#0f2233}
+.feature-card p{color:#3f5262}
+.cta{margin-top:56px;background:#0b1526;color:#fff;border-radius:24px;padding:40px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta h2{margin:0;font-size:2rem;color:#fff}
+
+/* Membros (opção A) */
+.membro-card::before{display:none!important}
+.faixa{align-self:stretch;flex:none;height:96px;margin:0 -32px;background:#0b1526}
+.ini{position:relative;width:112px;height:112px;margin:-56px auto 20px;border:6px solid #fff;border-radius:50%;background:#063b3e;color:#5fd4c4;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:600}
+.text-gradient{background:none!important;-webkit-text-fill-color:#0f2233;color:#0f2233}
+.container{max-width:1200px;margin:0 auto;padding:40px 24px 120px}
+.page-header{text-align:center;margin:0 0 40px}
+.page-header h1{font-size:clamp(40px,5vw,60px)}
+.page-header p{color:#3f5262;font-size:1.15rem;text-transform:none;letter-spacing:0;background:none;border:0}
+.membros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;padding:0;margin:0}
+.membro-card{background:#fff;border:1px solid #dbe4e9;border-radius:16px;overflow:hidden;padding:0 32px 36px;text-align:center;box-shadow:0 18px 40px -28px rgba(15,34,51,.45);backdrop-filter:none}
+.membro-card:first-child{border:2px solid #08666a}
+.membro-card::before{content:"";display:block;position:static;width:auto;height:96px;margin:0 -32px;background:#0b1526;opacity:1;transform:none}
+.membro-card::after{display:none}
+.membro-img-wrapper{position:relative;width:112px;height:112px;margin:-56px auto 20px;padding:0;background:#fff;border:0;border-radius:50%;box-shadow:none}
+.membro-img-wrapper::before,.membro-img-wrapper::after{display:none}
+.membro-img{width:100%;height:100%;border-radius:50%;border:6px solid #fff;object-fit:cover}
+.membro-nome{font-family:Fraunces,serif;font-size:1.6rem;color:#0f2233;text-shadow:none}
+.membro-cargo{display:inline-block;margin:12px 0 18px;padding:6px 14px;border:0;border-radius:99px;background:#e0f2f0;color:#07565a;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0}
+.membro-bio{color:#3f5262;line-height:1.6}
+.cta{background:#063b3e}
+.cta .b1{background:#5fd4c4;color:#062a2c}
+.page-header p{font-family:"Work Sans",sans-serif!important;font-weight:400}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin-top:48px;padding-top:28px;border-top:1px solid #d3dde3;color:#3f5262}
+</style>
+
 </head>
 
 <body>
@@ -673,37 +734,39 @@
 <div class="container">
     <header class="page-header">
         <h1 class="text-gradient">Conselho de Elite</h1>
-        <p>LIDERANÇA E ESTRATÉGIA</p>
+        <p>Liderança e estratégia: quem cuida da comunidade.</p>
     </header>
 
     <section class="membros-grid">
         <div class="membro-card">
-            <div class="membro-img-wrapper">
-                <img src="https://ui-avatars.com/api/?name=Guilherme+Raya&background=050a15&color=00e0ff&size=128" class="membro-img" alt="Líder">
-            </div>
+            <div class="faixa"></div>
+            <div class="ini" aria-hidden="true">GR</div>
             <div class="membro-nome">Guilherme Raya</div>
-            <span class="membro-cargo">Fundador / Recrutador</span>
+            <span class="membro-cargo">Fundador e recrutador</span>
             <p class="membro-bio">Visão estratégica e liderança focada em alta performance e expansão do ecossistema Mindset Elite.</p>
         </div>
 
         <div class="membro-card">
-            <div class="membro-img-wrapper">
-                <img src="https://ui-avatars.com/api/?name=Admin+Elite&background=050a15&color=00e0ff&size=128" class="membro-img" alt="Admin">
-            </div>
+            <div class="faixa"></div>
+            <div class="ini" aria-hidden="true">AE</div>
             <div class="membro-nome">Conselho Interno</div>
             <span class="membro-cargo">Administração</span>
             <p class="membro-bio">Gestão de infraestrutura e suporte operacional garantindo a fluidez para todos os membros ativos.</p>
         </div>
 
         <div class="membro-card">
-            <div class="membro-img-wrapper">
-                <img src="https://ui-avatars.com/api/?name=Mod+Elite&background=050a15&color=00e0ff&size=128" class="membro-img" alt="Moderador">
-            </div>
+            <div class="faixa"></div>
+            <div class="ini" aria-hidden="true">ME</div>
             <div class="membro-nome">Moderação</div>
             <span class="membro-cargo">Segurança</span>
             <p class="membro-bio">Garantindo a ordem e o estrito cumprimento dos protocolos de elite em todos os nossos canais.</p>
         </div>
     </section>
+    <section class="cta">
+        <h2>Quer fazer parte do Mindset Elite?</h2>
+        <a href="/formulario.html" class="b1">Começar agora</a>
+    </section>
+    <footer class="foot"><strong>Mindset</strong><span>Visão global, networking forte e mentalidade.</span></footer>
 </div>
 
 <div class="app-footer">
