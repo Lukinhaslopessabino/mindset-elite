@@ -1,9 +1,9 @@
 /* ============================================================
-    🚀 MINDSET ELITE - PWA SERVICE WORKER v1.4 (ESTÁVEL)
+    🚀 MINDSET ELITE - PWA SERVICE WORKER v1.5 (ESTÁVEL)
     Otimizado para Domínio Oficial & Performance Offline
    ============================================================ */
 
-const CACHE_NAME = 'mindset-elite-v1.4';
+const CACHE_NAME = 'mindset-elite-v1.5';
 
 // Lista de ativos estratégicos para cache imediato
 const ASSETS = [
@@ -65,7 +65,7 @@ self.addEventListener('fetch', (e) => {
     }
 
     e.respondWith(
-        fetch(e.request)
+        fetch(e.request, e.request.mode === 'navigate' ? undefined : { cache: 'no-cache' })
             .then((networkResponse) => {
                 // Se a rede retornar OK, atualiza o cache e entrega a resposta
                 if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
