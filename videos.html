@@ -2,821 +2,137 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Streaming • Mindset Elite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Vídeos • Mindset Elite</title>
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#050a15">
+    <meta name="theme-color" content="#063a3d">
     <link rel="icon" type="image/png" href="/logo.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <link rel="stylesheet" href="/global.css">
-
+    
     <style>
-        :root {
-            --primary: #00e0ff;
-            --primary-glow: rgba(0, 224, 255, 0.4);
-            --primary-soft: rgba(0, 224, 255, 0.08);
-            --bg-card: rgba(15, 23, 42, 0.7);
-            --border-glass: rgba(255, 255, 255, 0.1);
-            --glass-blur: blur(16px);
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --radius-sm: 10px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --shadow-neon: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            --text-dim: #94a3b8;
-        }
-
-        * { box-sizing: border-box; }
-
-        ::selection { background: var(--primary); color: #050a15; }
-
-        body {
-            background:
-                radial-gradient(circle at 50% 0%, rgba(0, 224, 255, 0.06), transparent 55%),
-                radial-gradient(circle at 50% 20%, #0d162a, #050914);
-            background-attachment: fixed;
-            font-family: 'Inter', sans-serif;
-            color: #ffffff;
-            margin: 0;
-            min-height: 100vh;
-            padding-top: 140px;
-            padding-bottom: 120px;
-            position: relative;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 42px 42px;
-            mask-image: radial-gradient(circle at 50% 10%, black, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
-
-        /* Premium Navigation */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 50px;
-            background: rgba(5, 10, 21, 0.55);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            transition: var(--transition);
-        }
-
-        .navbar.scrolled {
-            padding: 14px 50px;
-            background: rgba(5, 10, 21, 0.92);
-            border-bottom-color: rgba(0, 224, 255, 0.12);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-        }
-
-        .nav-brand img {
-            height: 35px;
-            filter: drop-shadow(0 0 10px rgba(0, 224, 255, 0.4));
-            transition: var(--transition);
-        }
-
-        .navbar.scrolled .nav-brand img { height: 28px; }
-
-        .nav-brand img:hover {
-            transform: scale(1.02);
-            filter: drop-shadow(0 0 16px var(--primary));
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            position: relative;
-            color: #a0aec0;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            transition: var(--transition);
-            padding: 8px 16px;
-            border-radius: var(--radius-sm);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            left: 16px;
-            right: 16px;
-            bottom: 2px;
-            height: 2px;
-            background: var(--primary);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: var(--transition);
-            box-shadow: 0 0 8px var(--primary-glow);
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--primary);
-            background: var(--primary-soft);
-            text-shadow: 0 0 8px rgba(0, 224, 255, 0.4);
-        }
-
-        .nav-links a.active::after { transform: scaleX(1); }
-
-        .nav-links .btn {
-            background: var(--primary);
-            color: #050a15;
-            padding: 10px 22px;
-            border-radius: 8px;
-            font-weight: 900;
-            font-family: 'Orbitron', sans-serif;
-            box-shadow: 0 4px 15px rgba(0, 224, 255, 0.2);
-            text-shadow: none;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .nav-links .btn::after { display: none; }
-
-        .nav-links .btn:hover {
-            filter: brightness(1.15);
-            box-shadow: 0 8px 20px var(--primary-glow);
-            transform: translateY(-1px);
-        }
-
-        .container {
-            padding-top: 20px;
-            padding-bottom: 120px;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding-left: 20px;
-            padding-right: 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 40px;
-            padding: 0 5%;
-        }
-
-        .page-title {
-            font-size: clamp(24px, 5vw, 36px);
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-family: 'Orbitron', sans-serif;
-            background: linear-gradient(90deg, #ffffff, var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .badge-live {
-            font-size: 10px;
-            font-weight: 800;
-            color: #00ffaa;
-            border: 1px solid rgba(0, 255, 170, 0.3);
-            padding: 6px 16px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 255, 170, 0.05);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 0 15px rgba(0, 255, 170, 0.1);
-        }
-
-        .badge-live i {
-            font-size: 8px;
-            animation: pulse-live 1.5s infinite;
-        }
-
-        @keyframes pulse-live {
-            0% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(1.2); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-
-        /* CARROSSEL STYLE NETFLIX */
-        .row-wrapper {
-            position: relative;
-            padding: 20px 0;
-        }
-
-        .row {
-            display: flex;
-            gap: 20px;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            padding: 20px 5%;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .row::-webkit-scrollbar { display: none; }
-
-        /* CONTROLES */
-        .scroll-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 50px;
-            height: 100px;
-            background: rgba(5, 10, 21, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-glass);
-            color: var(--primary);
-            cursor: pointer;
-            z-index: 100;
-            opacity: 0;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .row-wrapper:hover .scroll-btn { opacity: 1; }
-
-        .scroll-btn:hover {
-            background: var(--primary);
-            color: #050a15;
-            border-color: var(--primary);
-            box-shadow: 0 0 25px var(--primary-glow);
-            transform: translateY(-50%) scale(1.05);
-        }
-
-        .scroll-left { left: 0; border-radius: 0 16px 16px 0; }
-        .scroll-right { right: 0; border-radius: 16px 0 0 16px; }
-
-        /* CARD DE VÍDEO */
-        .card {
-            min-width: 290px;
-            position: relative;
-            cursor: pointer;
-            transition: var(--transition);
-            transform-origin: center center;
-            opacity: 0;
-            transform: translateY(16px);
-            animation: card-in 0.5s ease forwards;
-        }
-
-        @keyframes card-in {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .card:hover {
-            transform: scale(1.05);
-            z-index: 50;
-        }
-
-        .card-inner {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            border: 1px solid var(--border-glass);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-            transition: var(--transition);
-        }
-
-        .card:hover .card-inner {
-            border-color: var(--primary);
-            box-shadow: var(--shadow-neon);
-        }
-
-        /* THUMB E PREVIEW */
-        .thumb-box {
-            aspect-ratio: 16/9;
-            position: relative;
-            background: #000;
-        }
-
-        .thumb-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: opacity 0.4s;
-        }
-
-        .thumb-box::after {
-            content: '\f04b';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            color: #050a15;
-            background: var(--primary);
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            margin: auto;
-            opacity: 0;
-            transition: var(--transition);
-            box-shadow: 0 0 25px var(--primary-glow);
-        }
-
-        .card:hover .thumb-box::after { opacity: 0.95; }
-
-        .video-preview {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.6s ease;
-            overflow: hidden;
-        }
-
-        .card:hover .video-preview {
-            opacity: 1;
-        }
-
-        .video-preview iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            transform: scale(1.35);
-        }
-
-        /* INFOS */
-        .video-info {
-            padding: 18px;
-            background: linear-gradient(to bottom, rgba(10, 20, 40, 0.3), rgba(5, 10, 21, 0.95));
-        }
-
-        .video-tag {
-            font-size: 9px;
-            color: var(--primary);
-            text-transform: uppercase;
-            font-weight: 800;
-            margin-bottom: 8px;
-            letter-spacing: 2px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .video-title {
-            font-size: 15px;
-            color: #fff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            font-weight: 600;
-            letter-spacing: 0.2px;
-        }
-
-        /* Premium Footer */
-        .app-footer {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(5, 10, 21, 0.98);
-            backdrop-filter: blur(16px);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 14px 12px;
-            justify-content: space-around;
-            z-index: 1000;
-        }
-
-        .app-footer a {
-            color: var(--text-dim);
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: 9.5px;
-            gap: 6px;
-            transition: var(--transition);
-            flex: 1;
-        }
-
-        .app-footer a.active, .app-footer a:hover {
-            color: var(--primary);
-        }
-
-        .app-footer a i {
-            font-size: 17px;
-            color: var(--primary);
-            transition: var(--transition);
-        }
-
-        .app-footer a.active i {
-            filter: drop-shadow(0 0 8px var(--primary-glow));
-            transform: translateY(-2px);
-        }
-
-        /* MOBILE OPTIMIZATION */
-        @media(max-width: 850px){
-            body { padding-top: 70px; }
-            .navbar { padding: 20px 30px; height: 70px; }
-            .navbar.scrolled { padding: 14px 30px; }
-            .nav-links { display: none; }
-            .app-footer { display: flex; }
-            .container { padding-top: 30px; padding-bottom: 100px; }
-            .header-section { flex-direction: column; align-items: flex-start; gap: 14px; padding: 0 5%; }
-            .scroll-btn { display: none; }
-            .card { min-width: 240px; }
-            .card:hover { transform: none; }
-            .video-preview { display: none !important; }
-            .row { gap: 16px; padding: 15px 5%; }
-            .video-title { font-size: 14px; }
-        }
-
-        @media (max-width: 480px) {
-            .navbar { height: 65px; padding: 0 15px; }
-            .badge-live { padding: 5px 12px; }
-            .video-info { padding: 14px; }
-            .app-footer a span { font-size: 8.5px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .card { animation: none; opacity: 1; transform: none; }
-        }
-
-        /* ============================================================
-           BOTÃO FLUTUANTE "BAIXAR APK"
-        ============================================================ */
-        .apk-float {
-            position: fixed;
-            right: 22px;
-            bottom: 30px;
-            z-index: 2500;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--primary);
-            color: #050a15 !important;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            text-decoration: none;
-            padding: 14px 20px;
-            border-radius: 999px;
-            box-shadow: 0 0 20px var(--primary-glow), 0 4px 14px rgba(0,0,0,0.4);
-            transition: var(--transition);
-            animation: apk-pulse 2.4s ease-in-out infinite;
-        }
-
-        .apk-float i { font-size: 16px; }
-
-        .apk-float:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 28px var(--primary), 0 6px 16px rgba(0,0,0,0.45);
-            filter: brightness(1.08);
-        }
-
-        @keyframes apk-pulse {
-            0%, 100% { box-shadow: 0 0 20px var(--primary-glow), 0 4px 14px rgba(0,0,0,0.4); }
-            50% { box-shadow: 0 0 32px var(--primary-glow), 0 4px 14px rgba(0,0,0,0.4); }
-        }
-
-        @media (max-width: 850px) {
-            .apk-float {
-                right: 16px;
-                bottom: 82px;
-                padding: 12px 16px;
-            }
-            .apk-float span { display: none; }
-        }
-
-        /* ============================================================
-           TOAST + MODAL "BAIXAR APK"
-        ============================================================ */
-        .apk-toast {
-            position: fixed;
-            left: 24px;
-            bottom: 30px;
-            z-index: 3000;
-            width: 320px;
-            max-width: calc(100% - 48px);
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            backdrop-filter: var(--glass-blur);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-neon);
-            padding: 18px;
-            display: flex;
-            gap: 14px;
-            align-items: flex-start;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(20px);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .apk-toast.show {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-
-        .apk-toast-icon {
-            flex-shrink: 0;
-            width: 42px;
-            height: 42px;
-            border-radius: var(--radius-sm);
-            background: var(--primary-soft);
-            border: 1px solid var(--border-glass);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 18px;
-        }
-
-        .apk-toast-body { flex: 1; padding-right: 18px; }
-
-        .apk-toast-body strong {
-            display: block;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 13px;
-            color: #fff;
-            margin-bottom: 6px;
-            letter-spacing: 0.3px;
-        }
-
-        .apk-toast-body p {
-            font-size: 12.5px;
-            color: var(--text-dim);
-            line-height: 1.5;
-            margin-bottom: 14px;
-        }
-
-        .apk-toast-actions { display: flex; gap: 10px; }
-
-        .apk-toast-btn {
-            border: none;
-            cursor: pointer;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 10.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 9px 14px;
-            border-radius: 999px;
-            transition: var(--transition);
-        }
-
-        .apk-toast-btn.primary {
-            background: var(--primary);
-            color: #050a15;
-            box-shadow: 0 0 12px var(--primary-glow);
-        }
-
-        .apk-toast-btn.primary:hover {
-            filter: brightness(1.1);
-            transform: translateY(-1px);
-        }
-
-        .apk-toast-btn.ghost {
-            background: transparent;
-            color: var(--text-dim);
-            border: 1px solid var(--border-glass);
-        }
-
-        .apk-toast-btn.ghost:hover {
-            color: #fff;
-            border-color: var(--text-dim);
-        }
-
-        .apk-toast-close {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: transparent;
-            border: none;
-            color: var(--text-dim);
-            font-size: 13px;
-            cursor: pointer;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .apk-toast-close:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .apk-modal-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 3100;
-            background: rgba(5, 10, 21, 0.75);
-            backdrop-filter: blur(6px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-            padding: 20px;
-        }
-
-        .apk-modal-overlay.show {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .apk-modal {
-            position: relative;
-            width: 100%;
-            max-width: 380px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            backdrop-filter: var(--glass-blur);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-neon);
-            padding: 40px 28px 28px;
-            text-align: center;
-            transform: scale(0.92);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .apk-modal-overlay.show .apk-modal { transform: scale(1); }
-
-        .apk-modal-close {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            background: transparent;
-            border: 1px solid var(--border-glass);
-            color: var(--text-dim);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .apk-modal-close:hover {
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        .apk-modal-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 18px;
-            border-radius: var(--radius-md);
-            background: var(--primary-soft);
-            border: 1px solid var(--border-glass);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 26px;
-        }
-
-        .apk-modal h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 18px;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-
-        .apk-modal h3 span { color: var(--text-dim); font-weight: 400; font-size: 14px; }
-
-        .apk-modal-meta {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            color: var(--text-dim);
-            font-size: 11px;
-            margin: 14px 0;
-        }
-
-        .apk-modal-meta span { display: flex; align-items: center; gap: 5px; }
-        .apk-modal-meta i { color: var(--primary); font-size: 11px; }
-
-        .apk-modal p {
-            color: var(--text-dim);
-            font-size: 13px;
-            line-height: 1.6;
-            margin-bottom: 22px;
-        }
-
-        .apk-modal-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            background: var(--primary);
-            color: #050a15;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            text-decoration: none;
-            padding: 15px;
-            border-radius: var(--radius-md);
-            box-shadow: 0 4px 15px var(--primary-glow);
-            transition: var(--transition);
-        }
-
-        .apk-modal-btn:hover {
-            filter: brightness(1.1);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 1000px) {
-            .apk-toast { bottom: 88px; left: 16px; width: calc(100% - 32px); }
-        }
-
-        @media (max-width: 480px) {
-            .apk-toast { padding: 16px; }
-            .apk-toast-body { padding-right: 14px; }
-        }
-    </style>
-
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f2f6f8;color:#0d1f2f;font-family:'Work Sans',sans-serif;line-height:1.5}
+body>canvas{display:none}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.1}
+.wrap{max-width:1120px;margin:auto}
+.hero{background:#063a3d;color:#fff;padding:16px 20px 120px}
+.navbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;letter-spacing:2px;text-decoration:none}
+.marca img{height:32px}
+.nav-links{display:flex;gap:22px}
+.nav-links a{color:#cfe6e3;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.nav-links a.active,.nav-links a:hover{color:#5fd4c4;border-color:#5fd4c4}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:64px}
+.topo h1{font-size:clamp(56px,10vw,128px);line-height:.95}
+.topo h1+p{margin-top:20px;font-size:20px;color:#b9d8d5}
+.presenca{flex:1;min-width:min(300px,100%);max-width:480px;display:grid;gap:18px}
+.presenca strong{font:700 64px Fraunces,serif;color:#5fd4c4}
+.barra{display:flex;gap:5px}.barra i{flex:1;height:36px;border-radius:6px;background:#5fd4c4}.barra .indefinido{background:#ffd66b}.barra .nao{background:#ff8b80}
+.rostos{display:flex;flex-wrap:wrap;padding-left:12px}.rostos img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid #063a3d;margin-left:-12px}
+.botao{justify-self:start;display:inline-block;background:#5fd4c4;color:#042c2e;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 28px}
+main{padding:0 20px 64px}main>.wrap{margin-top:-72px;display:grid;gap:28px}
+.lideres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:20px}
+.membros{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,45%),1fr));gap:20px}
+.membro-card{background:#fff;border-radius:24px;overflow:hidden;text-align:center;box-shadow:0 14px 30px -22px #0d1f2f;transition:transform .2s}
+.membro-card:hover{transform:translateY(-6px)}
+.capa{height:96px;overflow:hidden;background:#063a3d}.capa img{width:100%;height:100%;object-fit:cover;filter:blur(14px);transform:scale(1.4);opacity:.6}
+.foto{width:104px;height:104px;border-radius:50%;object-fit:cover;background:#fff;padding:3px;border:4px solid #14906a;margin-top:-56px;position:relative}
+.indefinido .foto{border-color:#d99a00}.nao .foto{border-color:#d8433a}
+.info{padding:12px 10px 24px}.info h3{font-size:22px;overflow-wrap:anywhere}.info p{color:#44576a;margin:4px 0 12px}
+.status{display:inline-block;background:#d9f2e3;color:#12603f;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600}
+.indefinido .status{background:#ffe9ad;color:#6b4700}.nao .status{background:#ffdcd8;color:#8f1d14}
+.lider{display:flex;align-items:center;gap:24px;padding:32px;text-align:left;border-bottom:8px solid #5fd4c4;border-radius:28px}
+.lider .capa{display:none}.lider .foto{width:148px;height:148px;margin:0;flex:none}.lider .info{padding:0}.lider h3{font-size:clamp(28px,4vw,42px)}.lider p{color:#0a666b;font-weight:700;font-size:18px}
+.barra-filtros{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:24px}
+.barra-filtros h2{font-size:32px}
+.barra-filtros input,.filter-btn{font:600 15px 'Work Sans',sans-serif;min-height:48px;border-radius:999px;border:1px solid #9fb0bd;padding:0 20px;background:#fff;color:#0d1f2f}
+.barra-filtros input{width:min(320px,100%);font-weight:400;font-size:16px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px}.filter-btn{cursor:pointer}.filter-btn.active{background:#0a666b;border-color:#0a666b;color:#fff}
+.vaga{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border:2px dashed #0a666b;background:#dff5f1;border-radius:24px;padding:28px 32px}.vaga h2{font-size:28px}.vaga .botao{background:#063a3d;color:#fff}
+[hidden]{display:none!important}
+.app-footer{display:none;position:fixed;inset:auto 0 0;background:#063a3d;padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:1000}
+.app-footer a{flex:1;display:grid;justify-items:center;gap:4px;font-size:10px;color:#cfe6e3;text-decoration:none}.app-footer a.active{color:#5fd4c4}.app-footer i{font-size:18px}
+.apk-float{position:fixed;right:20px;bottom:24px;z-index:900;display:flex;gap:8px;align-items:center;background:#0a666b;color:#fff;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.apk-toast,.apk-modal-overlay{position:fixed;opacity:0;pointer-events:none;visibility:hidden;transition:.3s;z-index:3000}
+.apk-toast{left:16px;bottom:24px;width:min(340px,calc(100% - 32px));display:flex;gap:12px;background:#fff;border-radius:20px;padding:18px 36px 18px 18px;box-shadow:0 20px 40px -16px #04282a}
+.apk-modal-overlay{inset:0;display:grid;place-items:center;background:rgba(4,40,42,.75);padding:20px}
+.show{opacity:1;pointer-events:auto;visibility:visible}
+.apk-modal{position:relative;width:min(380px,100%);background:#fff;border-radius:24px;padding:36px 28px 28px;text-align:center;display:grid;gap:14px}
+.apk-modal-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:12px;color:#44576a}
+.apk-toast-actions{display:flex;gap:8px;margin-top:12px}
+.apk-toast-btn,.apk-modal-btn{font:700 14px 'Work Sans',sans-serif;border:1px solid #0a666b;border-radius:999px;padding:10px 16px;background:#fff;color:#0a666b;cursor:pointer;text-decoration:none}
+.apk-toast-btn.primary,.apk-modal-btn{background:#0a666b;color:#fff}
+.apk-toast-close,.apk-modal-close{position:absolute;top:10px;right:10px;border:0;background:none;cursor:pointer;font-size:16px;color:#44576a}
+@media(max-width:991px){.nav-links{display:none}.app-footer{display:flex}.apk-float{bottom:86px}.apk-float span{display:none}.apk-toast{bottom:86px}main{padding-bottom:150px}}
+@media(max-width:560px){.lider{padding:20px;gap:16px}.lider .foto{width:96px;height:96px}.membros{gap:12px}.info h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.membro-card{transition:none}}
+
+.hero{padding-bottom:64px;background:radial-gradient(circle at 75% 45%,#12706c,#063a3d 55%)}
+.topo{align-items:center;margin-top:48px}.topo h1{font-size:clamp(48px,7vw,88px)}
+.texto{flex:1;min-width:min(320px,100%)}
+.destaque-info{border-top:1px solid #1d5a5d;margin-top:32px;padding-top:24px;display:grid;gap:16px;justify-items:start}.destaque-info h2{font-size:34px;color:#5fd4c4}
+.destaque-info button.botao{border:0;cursor:pointer;font:700 16px 'Work Sans',sans-serif}
+.setas{display:flex;align-items:center;gap:14px;color:#b9d8d5}.setas button{width:52px;height:52px;border-radius:50%;border:1px solid #5fd4c4;background:none;color:#fff;font-size:22px;cursor:pointer}
+.leque{display:flex;align-items:center;justify-content:center;margin:auto;padding:0 36px}
+.lado{width:150px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0a666b;opacity:.55;transform:rotate(-9deg);margin:0 -36px}.lado+.tela+.lado{transform:rotate(9deg)}
+.tela{position:relative;z-index:1;width:240px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:3px solid #5fd4c4;background:#0a666b;box-shadow:0 30px 50px -20px #000;cursor:pointer;padding:0}
+.lado img,.tela img,.video img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#fff;color:#063a3d;display:grid;place-items:center;font-size:26px}
+main>.wrap{margin-top:0;padding-top:8px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,45%),1fr));gap:20px}
+.video{position:relative;aspect-ratio:9/16;border:3px solid transparent;border-radius:24px;overflow:hidden;background:#063a3d;color:#fff;cursor:pointer;text-align:left;font-family:inherit;padding:0;transition:transform .2s}
+.video:hover{transform:translateY(-6px)}.video[aria-pressed=true]{border-color:#14b8a6}
+.legenda{position:absolute;inset:auto 0 0;padding:16px;background:rgba(4,40,42,.92);display:grid;gap:2px}.legenda small{color:#5fd4c4;font:700 22px Fraunces,serif}.legenda strong{font:700 20px/1.2 Fraunces,serif}
+@media(max-width:560px){.grade{gap:12px}.legenda{padding:10px}.legenda strong{font-size:16px}.lado{width:96px}.tela{width:200px}}
+@media(prefers-reduced-motion:reduce){.video{transition:none}}
+</style>
 </head>
-
 <body>
-
-<nav class="navbar" id="navbar">
-    <div class="nav-brand">
-        <a href="/">
-            <img src="/logo.png" alt="Mindset Elite Logo">
-        </a>
-    </div>
-    <div class="nav-links">
+<header class="hero"><div class="wrap">
+    <nav class="navbar"><a href="/" class="marca"><img src="/logo.png" alt="">MINDSET ELITE</a><div class="nav-links">
         <a href="/">Início</a>
         <a href="/membros.html">Membros</a>
         <a href="/participantes.html">Participantes</a>
         <a href="/videos.html" class="active">Vídeos</a>
         <a href="/links.html">Links</a>
         <a href="/baixar-apk.html">Baixar APK</a>
-        <a href="/formulario.html" class="btn">Entrar</a>
+        <a href="/formulario.html">Entrar</a>
+    </div></nav>
+    <div class="topo">
+        <div class="texto">
+            <h1>Vídeos do<br>Mindset</h1><p>12 vídeos curtos para assistir quando quiser</p>
+            <div class="destaque-info">
+                <h2 id="titulo" aria-live="polite"></h2>
+                <button class="botao" id="assistir">▶ Assistir agora</button>
+                <div class="setas"><button id="ant" aria-label="Vídeo anterior">‹</button><span id="posicao"></span><button id="prox" aria-label="Próximo vídeo">›</button></div>
+            </div>
+        </div>
+        <div class="leque">
+            <div class="lado" aria-hidden="true"><img id="esq" alt=""></div>
+            <button class="tela" id="tela" aria-label="Assistir vídeo em destaque"><img id="capa" alt=""><span class="play">▶</span></button>
+            <div class="lado" aria-hidden="true"><img id="dir" alt=""></div>
+        </div>
     </div>
-</nav>
+</div></header>
+<main><div class="wrap">
+    <div class="barra-filtros"><h2>Todos os vídeos</h2><input type="search" id="busca" placeholder="Buscar vídeo" aria-label="Buscar vídeo"></div>
+    <section class="grade" id="grade"></section>
+    <p id="vazio" hidden>Nenhum vídeo com esse nome. Tente outra palavra.</p>
+</div></main>
 
-<div class="container">
-    <header class="header-section">
-        <h1 class="page-title text-gradient">Streaming Elite</h1>
-        <div class="badge-live"><i class="fa-solid fa-circle"></i> ON DEMAND</div>
-    </header>
-
-    <div class="row-wrapper">
-        <button class="scroll-btn scroll-left" id="btnLeft"><i class="fa-solid fa-chevron-left"></i></button>
-
-        <div class="row" id="videoContainer"></div>
-
-        <button class="scroll-btn scroll-right" id="btnRight"><i class="fa-solid fa-chevron-right"></i></button>
-    </div>
-</div>
-
-<footer class="app-footer">
+<div class="app-footer">
     <a href="/"><i class="fa-solid fa-house"></i><span>Início</span></a>
     <a href="/membros.html"><i class="fa-solid fa-crown"></i><span>Membros</span></a>
     <a href="/participantes.html"><i class="fa-solid fa-users"></i><span>Inscritos</span></a>
     <a href="/videos.html" class="active"><i class="fa-solid fa-play"></i><span>Vídeos</span></a>
     <a href="/links.html"><i class="fa-solid fa-link"></i><span>Links</span></a>
     <a href="/baixar-apk.html"><i class="fa-solid fa-download"></i><span>APP</span></a>
-</footer>
+</div>
 
 <a href="/baixar-apk.html" class="apk-float">
     <i class="fa-solid fa-download"></i>
@@ -916,85 +232,68 @@
 </script>
 
 <script>
-const videoLinks = [
-    {id: "lS8Sdam5pEA", title: "Mentalidade Inabalável"},
-    {id: "v_s2bz8T3a8", title: "Estratégia de Poder"},
-    {id: "g-BJOYE_Zj8", title: "Disciplina de Elite"},
-    {id: "OJMOJnKw77g", title: "Foco Total"},
-    {id: "NSSgs-AH9vc", title: "Visão de Túnel"},
-    {id: "pX0lkVI1dkg", title: "O Jogo Psicológico"},
-    {id: "CWGaPBbQI6M", title: "Alta Performance"},
-    {id: "QTNoH8Gpho8", title: "Rotina de Reis"},
-    {id: "lxOMW7GOn44", title: "Networking Real"},
-    {id: "wYi4Zvc6uuk", title: "Soberania Mental"},
-    {id: "tfh5HmCJS0w", title: "A Arte da Guerra"},
-    {id: "37D3nHE0Eac", title: "O Próximo Nível"}
-];
-
-const container = document.getElementById("videoContainer");
-
-function createVideoCard(video, index) {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.style.animationDelay = `${Math.min(index * 0.06, 0.6)}s`;
-
-    card.innerHTML = `
-        <div class="card-inner">
-            <div class="thumb-box">
-                <img src="https://img.youtube.com/vi/${video.id}/maxresdefault.jpg"
-                     onerror="this.src='https://img.youtube.com/vi/${video.id}/hqdefault.jpg'"
-                     alt="Thumbnail" loading="lazy">
-                <div class="video-preview" id="preview-${video.id}"></div>
-            </div>
-            <div class="video-info">
-                <div class="video-tag">
-                    <i class="fa-solid fa-bolt"></i> Mindset Elite &bull; Exclusive
-                </div>
-                <div class="video-title">${video.title}</div>
-            </div>
-        </div>
-    `;
-
-    card.onmouseenter = () => {
-        if(window.innerWidth > 850) {
-            const preview = document.getElementById(`preview-${video.id}`);
-            if (preview && !preview.innerHTML) {
-                preview.innerHTML = `<iframe src="https://www.youtube.com/embed/${video.id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${video.id}&rel=0&modestbranding=1" allow="autoplay"></iframe>`;
-            }
-        }
-    };
-
-    card.onmouseleave = () => {
-        if(window.innerWidth > 850) {
-            const preview = document.getElementById(`preview-${video.id}`);
-            if (preview) {
-                preview.innerHTML = "";
-            }
-        }
-    };
-
-    card.onclick = () => window.open(`https://www.youtube.com/shorts/${video.id}`, '_blank');
-
-    return card;
-}
-
-videoLinks.forEach((video, index) => container.appendChild(createVideoCard(video, index)));
-
-document.getElementById("btnLeft").onclick = () => container.scrollBy({left: -container.clientWidth * 0.7, behavior: "smooth"});
-document.getElementById("btnRight").onclick = () => container.scrollBy({left: container.clientWidth * 0.7, behavior: "smooth"});
-
-// Sticky header com reação ao scroll
 (function () {
-    const navbar = document.getElementById('navbar');
-    function onScroll() {
-        navbar.classList.toggle('scrolled', window.scrollY > 24);
+    const videos = [
+        {id: "lS8Sdam5pEA", title: "Mentalidade Inabalável"},
+        {id: "v_s2bz8T3a8", title: "Estratégia de Poder"},
+        {id: "g-BJOYE_Zj8", title: "Disciplina de Elite"},
+        {id: "OJMOJnKw77g", title: "Foco Total"},
+        {id: "NSSgs-AH9vc", title: "Visão de Túnel"},
+        {id: "pX0lkVI1dkg", title: "O Jogo Psicológico"},
+        {id: "CWGaPBbQI6M", title: "Alta Performance"},
+        {id: "QTNoH8Gpho8", title: "Rotina de Reis"},
+        {id: "lxOMW7GOn44", title: "Networking Real"},
+        {id: "wYi4Zvc6uuk", title: "Soberania Mental"},
+        {id: "tfh5HmCJS0w", title: "A Arte da Guerra"},
+        {id: "37D3nHE0Eac", title: "O Próximo Nível"}
+    ];
+    const el = id => document.getElementById(id);
+    const limpa = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    let atual = 0;
+
+    // Tenta a miniatura vertical; se não existir, usa a padrão
+    function miniatura(img, id) {
+        const reserva = () => { img.onload = img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+        img.onload = () => { if (img.naturalWidth <= 120) reserva(); };
+        img.onerror = reserva;
+        img.src = `https://i.ytimg.com/vi/${id}/oardefault.jpg`;
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    const assistir = () => window.open(`https://www.youtube.com/shorts/${videos[atual].id}`, '_blank', 'noopener');
+
+    const cards = videos.map((v, i) => {
+        const card = document.createElement('button');
+        card.className = 'video';
+        card.innerHTML = `<img alt="" loading="lazy"><span class="legenda"><small>${String(i + 1).padStart(2, '0')}</small><strong>${v.title}</strong></span>`;
+        miniatura(card.querySelector('img'), v.id);
+        card.onclick = () => { destacar(i); document.querySelector('.tela').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+        el('grade').appendChild(card);
+        return card;
+    });
+
+    function destacar(i) {
+        const n = videos.length;
+        atual = (i + n) % n;
+        el('titulo').textContent = videos[atual].title;
+        el('posicao').textContent = `${atual + 1} de ${n}`;
+        miniatura(el('capa'), videos[atual].id);
+        miniatura(el('esq'), videos[(atual + n - 1) % n].id);
+        miniatura(el('dir'), videos[(atual + 1) % n].id);
+        cards.forEach((c, k) => c.setAttribute('aria-pressed', k === atual));
+    }
+
+    el('ant').onclick = () => destacar(atual - 1);
+    el('prox').onclick = () => destacar(atual + 1);
+    el('assistir').onclick = el('tela').onclick = assistir;
+    el('busca').oninput = e => {
+        const q = limpa(e.target.value.trim());
+        let achou = 0;
+        cards.forEach((c, i) => { c.hidden = !limpa(videos[i].title).includes(q); if (!c.hidden) achou++; });
+        el('vazio').hidden = achou > 0;
+    };
+    destacar(0);
 })();
 </script>
 
 <script src="/layout.v3.js" defer></script>
-
 </body>
 </html>
