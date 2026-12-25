@@ -112,6 +112,23 @@ ${['tl','tr','bl','br'].map(canto).join('')}
         $('timer-summary').textContent = 'Faltam ' + UNIDADES.slice(0, 5).map(u => left[u[0]] + ' ' + (left[u[0]] === 1 ? u[1] : u[2]).toLowerCase()).join(', ') + ' para o Mindset.';
       }
     }
+    // abre espaço quando o conteúdo seguinte "sobe" por cima do banner
+    function ajustar() {
+      var prox = host.nextElementSibling;
+      host.style.setProperty('margin-bottom', '0px', 'important');
+      if (!prox) return;
+      var fim = host.getBoundingClientRect().bottom, topo = Infinity;
+      [prox].concat(Array.from(prox.querySelectorAll('*'))).forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.height > 0 && r.width > 0 && getComputedStyle(el).position !== 'fixed') topo = Math.min(topo, r.top);
+      });
+      var sobra = fim - topo;
+      if (sobra > 0) host.style.setProperty('margin-bottom', Math.min(sobra, 300) + 12 + 'px', 'important');
+    }
+    ajustar();
+    window.addEventListener('load', ajustar);
+    window.addEventListener('resize', ajustar);
+    [500, 1500, 4000].forEach(function (t) { setTimeout(ajustar, t); });
     render();
     setInterval(render, 250);
   }
