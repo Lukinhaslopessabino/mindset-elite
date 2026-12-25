@@ -78,7 +78,9 @@
     host.style.cssText = 'display:block!important;position:static!important;height:auto!important;margin:0!important;clear:both;padding:' + (inicio ? '28px 16px' : '12px') + '!important';
     var main = document.querySelector('main');
     var header = document.querySelector('body > header');
-    if (main) main.prepend(host);
+    var bloco = document.querySelector('main > .wrap');
+    if (bloco) { bloco.prepend(host); if (!inicio) host.style.setProperty('padding', '0', 'important'); }
+    else if (main) main.prepend(host);
     else if (header) header.after(host);
     else document.body.prepend(host);
     var root = host.attachShadow({ mode: 'open' });
