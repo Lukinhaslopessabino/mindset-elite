@@ -37,7 +37,8 @@
 @keyframes tick{0%{transform:translateY(-3px);opacity:.55}100%{transform:translateY(0);opacity:1}}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (max-width:480px){.mindset-timer{border-radius:24px}.mindset-timer>.corner{width:34px;height:34px}.calendar-head{border-radius:14px 14px 0 0}.calendar-body{border-radius:0 0 14px 14px}.calendar-card::before{left:24%}.calendar-card::after{right:24%}.eyebrow{gap:10px}}
-@media (prefers-reduced-motion:reduce){.tick{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.tick{animation:none}}
+.mini{padding:12px;border-radius:18px}.mini>.corner,.mini>.rule,.mini .time-strip,.mini::before{display:none}.mini .date{font-size:18px;margin-top:4px}.mini .eyebrow{font-size:12px}.mini .calendar-row{margin-top:10px;gap:8px}.mini .calendar-card::before,.mini .calendar-card::after{display:none}.mini .calendar-head{padding:4px;font-size:12px;border-radius:10px 10px 0 0}.mini .calendar-body{padding:6px 4px;border-radius:0 0 10px 10px;box-shadow:inset 0 0 0 1px rgba(201,164,92,.4)}.mini .calendar-body::after{display:none}.mini .calendar-number{font-size:30px}`;
 
   var UNIDADES = [['years','Ano','Anos'],['months','Mês','Meses'],['days','Dia','Dias'],['hours','Hora','Horas'],['minutes','Minuto','Minutos'],['seconds','Segundo','Segundos']];
   var canto = c => `<svg class="corner ${c}" viewBox="0 0 48 48" fill="none" stroke="#c9a45c" stroke-width="1.4" aria-hidden="true"><path d="M2 46V15Q2 2 15 2h31"/><path d="M8 40V17Q8 8 17 8h23" opacity=".55"/><path d="M15 27q-7-1-7-8 7 0 8 7M27 15q-1-7-8-7 0 7 7 8"/><circle cx="15" cy="15" r="1.6" fill="#c9a45c" stroke="none"/></svg>`;
@@ -72,8 +73,13 @@
 
     var host = document.createElement('div');
     host.id = 'me-timer';
+    var inicio = /^\/(index(\.html)?)?$/.test(location.pathname);
+    // !important impede que o CSS do site mexa no espaço do banner
+    host.style.cssText = 'display:block!important;position:static!important;height:auto!important;margin:0!important;clear:both;padding:' + (inicio ? '28px 16px' : '12px') + '!important';
+    var main = document.querySelector('main');
     var header = document.querySelector('body > header');
-    if (header) header.insertAdjacentElement('afterend', host);
+    if (main) main.prepend(host);
+    else if (header) header.after(host);
     else document.body.prepend(host);
     var root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>${CSS}</style><section class="mindset-timer" aria-label="Contagem regressiva para o Mindset">
@@ -85,6 +91,7 @@ ${['tl','tr','bl','br'].map(canto).join('')}
 <div class="time-strip" aria-hidden="true">${UNIDADES.slice(3).map(celula).join('')}</div>
 <p class="sr-only" role="timer" id="timer-summary"></p></section>`;
 
+    if (!inicio) root.querySelector('section').classList.add('mini');
     var $ = id => root.getElementById(id), ultimoMinuto = null;
     function render() {
       var now = new Date(), left = remaining(now);
